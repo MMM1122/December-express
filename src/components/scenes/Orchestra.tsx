@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { engine } from "@/audio/engine";
 import { orchestraDials } from "@/audio/scores";
-import { type Mood, Penguin, type Who } from "@/components/characters/Penguin";
+import { Musician } from "@/components/characters/Musician";
+import type { Mood, Who } from "@/components/characters/Penguin";
 import { Dial } from "@/components/controls/Dial";
 import { Art, Bench, Hot, Layer, Stage, usePortrait } from "@/components/theatre/Stage";
 import { award, discover } from "@/lib/award";
@@ -102,7 +103,7 @@ export function Orchestra() {
           {band.map((p) => { const [x, y, s] = portrait ? p.port : p.land; return (
             <Hot key={p.who} x={x - 88 * s} y={y - 262 * s} w={176 * s} h={276 * s} label={`${p.name}, ${p.plays}${on[p.layer] ? "" : ", resting"}`} pressed={on[p.layer]} onClick={() => flip(p)} className={p.who === "hare" ? "rise" : ""}>
               <i style={{ position: "absolute", left: 10 * s, bottom: 4 * s, width: 156 * s, height: 26 * s, borderRadius: "50%", background: "radial-gradient(rgba(20,10,20,.5),transparent 68%)" }} />
-              <div style={{ position: "absolute", left: 88 * s, top: 262 * s, transform: `scale(${s})`, transformOrigin: "0 0" }}><Musician p={p} mood={mood(p)} look={act && act.mood !== "bliss" && p.who !== act.who && p.who === "waddles" ? 4 : 0} set={(el) => { nodes.current[p.who] = el; }} /></div>
+              <div style={{ position: "absolute", left: 88 * s, top: 262 * s, transform: `scale(${s})`, transformOrigin: "0 0" }}><Musician who={p.who} mood={mood(p)} look={act && act.mood !== "bliss" && p.who !== act.who && p.who === "waddles" ? 4 : 0} set={(el) => { nodes.current[p.who] = el; }} /></div>
             </Hot>); })}
         </Layer>
         <Layer depth={44} style={{ top: lift, bottom: -lift }}><Art name="theatre-front" eager /></Layer>
@@ -122,16 +123,6 @@ export function Orchestra() {
       </>}</Bench>
     </>
   );
-}
-function Musician({ p, mood, look, set }: { p: Player; mood: Mood; look: number; set(el: HTMLDivElement | null): void }) {
-  switch (p.who) {
-    case "waddles": return <><Penguin ref={set} who="waddles" mood={mood} look={look} /><Art name="i-piano" y={56} s={1.02} /></>;
-    case "flippers": return <Penguin ref={set} who="flippers" x={18} mood={mood} front={<div style={{ position: "absolute", left: -56, top: 12, transform: "rotate(-7deg)" }}><Art name="i-bass" s={0.84} /></div>} />;
-    case "pip": return <Penguin ref={set} who="pip" mood={mood} front={<div style={{ position: "absolute", left: 2, top: -140, transform: "rotate(calc(-4deg + var(--head,0) * 1deg))" }}><Art name="i-clarinet" s={0.74} /></div>} />;
-    case "tux": return <><Penguin ref={set} who="tux" y={-26} s={1.08} mood={mood} /><Art name="i-drums" y={10} s={0.86} /><Art name="i-cymbal" x={118} y={-150} s={0.8} r={-8} /></>;
-    case "bell": return <><Penguin ref={set} who="bell" y={-46} s={1.12} mood={mood} /><Art name="i-glock" y={8} s={0.92} /></>;
-    default: return <Penguin ref={set} who="hare" mood={mood} front={<div style={{ position: "absolute", left: -6, top: -128, transform: "rotate(-7deg)" }}><Art name="i-flute" s={0.8} /></div>} />;
-  }
 }
 function Desk({ w, h }: { w: number; h: number }) {
   return <svg viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", inset: 0, overflow: "visible" }} aria-hidden><defs><linearGradient id="desk" x2="0" y2="1"><stop offset="0" stopColor="#7a4a3a" /><stop offset=".1" stopColor="#5b332c" /><stop offset="1" stopColor="#3a2023" /></linearGradient></defs><path d={`M-600 12H${w + 600}V${h + 60}H-600Z`} fill="#160d14" opacity=".45" /><path d={`M-600 0Q${w / 2} -22 ${w + 600} 0V${h + 60}H-600Z`} fill="url(#desk)" /><path d={`M-600 3Q${w / 2} -19 ${w + 600} 3`} fill="none" stroke="#c6a36c" strokeWidth="5" />{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M-600 ${26 + i * 24 + (i % 3) * 5}Q${w * 0.4} ${20 + i * 24} ${w + 600} ${28 + i * 24}`} stroke="#2a161a" strokeWidth="1.500" fill="none" opacity=".35" />)}<rect x="14" y="12" width={w - 28} height={h - 20} rx="4" fill="none" stroke="#c6a36c" strokeWidth="1.500" opacity=".55" /></svg>;

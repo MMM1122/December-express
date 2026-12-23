@@ -235,3 +235,11 @@ main:has(.closeup) > .homeward, main:has(.closeup) > .onward { display: none; }
 @keyframes scamper { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(26deg); } }
 .flap { animation: flap 1.4s ease-in-out infinite; } @keyframes flap { 50% { transform: scale(0.86, 1.05); } }
 .bauble .blink { animation: blink 5.3s infinite; }
+.refuse { animation: refuse 4.6s ease-in-out infinite; } @keyframes refuse { 0%, 62%, 100% { transform: rotate(0); } 72% { transform: rotate(3.4deg); } 76% { transform: rotate(2.6deg); } 80% { transform: rotate(3.8deg); } 86% { transform: rotate(-2deg); } 91% { transform: rotate(0.6deg); } }
+.tolling { animation: toll 0.76s ease-out both; } @keyframes toll { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+.bunting { position: fixed; z-index: 31; left: 0; right: 0; margin: 0 auto; top: max(0.4rem, env(safe-area-inset-top)); width: min(96vw, 62rem); overflow: visible; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(14, 10, 26, 0.5)); }
+main:has(.bunting) .ticker { top: min(17vw, 11.2rem); }
+.stage .blink, .bauble .blink { animation: blink 5.3s infinite; }
+@media (min-width: 900px) { main:has(.bunting) .ticker { top: 11.5rem; justify-content: flex-start; padding-left: 1.4rem; } main:has(.bunting) .ticker p { max-width: 21rem; } }
+.tremble { animation: rattle 0.32s linear infinite; }
+.drumpins { animation: pins 3s linear infinite; } @keyframes pins { to { transform: translateY(-100px); } }

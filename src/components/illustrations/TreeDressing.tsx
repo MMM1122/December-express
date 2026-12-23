@@ -12,7 +12,7 @@ export const BULBS = SWAGS.flatMap((_, i) => Array.from({ length: 9 + i * 4 }, (
 /** Everything a passenger has hung on the tree, in the tree's own coordinates. */
 export function TreeDressing({ tree, bare }: { tree: TreeState; bare?: boolean }) {
   return (
-    <svg viewBox="-260 -720 520 740" style={{ position: "absolute", left: -260, top: -720, width: 520, height: 740, overflow: "visible", pointerEvents: "none" }} aria-hidden>
+    <svg viewBox="-260 -720 520 740" width="520" height="740" style={{ position: "absolute", left: -260, top: -720, width: 520, height: 740, overflow: "visible", pointerEvents: "none" }} aria-hidden>
       <radialGradient id="tree-glow"><stop offset="0" stopColor="#ffdf9a" stopOpacity=".42" /><stop offset=".6" stopColor="#ffcf80" stopOpacity=".14" /><stop offset="1" stopColor="#ffcf80" stopOpacity="0" /></radialGradient>{tree.lit && <ellipse cy="-300" rx="430" ry="470" fill="url(#tree-glow)" style={{ mixBlendMode: "screen" }} opacity=".7" />}
       {SWAGS.slice(0, tree.garlands).map((s, i) => { const q = swag(s), d = `M${q.l} ${q.a}Q0 ${q.m} ${q.r} ${q.b}`; return <g key={i} fill="none" strokeLinecap="round">{i % 2 ? <><path d={d} stroke="#83363a" strokeWidth="12" /><path d={d} stroke="#b4544c" strokeWidth="7" /></> : <path d={d} stroke="#e7c98d" strokeWidth="9" strokeDasharray="0.1 14" />}</g>; })}
       {BULBS.map((b, i) => { const c = COLORS[tree.lights === 0 ? 0 : (i * 2 + b.row) % 5]; return <g key={i} style={{ transition: "opacity .6s", transitionDelay: tree.lit ? `${((b.y + 560) / 560) * 2.2}s` : "0s", opacity: tree.lit ? 1 : 0 }}>

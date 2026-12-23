@@ -10,7 +10,7 @@ async function portable(svg: SVGSVGElement) {
   const st = document.createElementNS("http://www.w3.org/2000/svg", "style"); st.textContent = await fonts(); c.prepend(st);
   return { text: new XMLSerializer().serializeToString(c), w: vb.width, h: vb.height };
 }
-function hand(blob: Blob, name: string) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+export function hand(blob: Blob, name: string) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 export async function takeSvg(svg: SVGSVGElement, name: string) { const { text } = await portable(svg); hand(new Blob([text], { type: "image/svg+xml" }), `${name}.svg`); }
 export async function takePng(svg: SVGSVGElement, name: string, scale = 2) {
   const { text, w, h } = await portable(svg), url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
