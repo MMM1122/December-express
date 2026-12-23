@@ -49,8 +49,7 @@ export function grow(c: Crystal): Flake {
       const q = R * (1 - j * 0.17), b = 0.16 + 0.3 * r(), ph = j * 0.5 + tw, m = j % 2 ? n * 2 : n;
       whole.push({ d: polar((t) => q * (0.72 + b * Math.cos(m * t) + 0.09 * Math.cos(m * turns * t + ph)), 720), w: 1.7 - j * 0.2, o: 0.95 - j * 0.1, fill: j === 0 ? 0.05 : 0.04 });
     }
-    let d = ""; const a = n + 1, bb = 1; for (let i = 0; i <= 900; i++) { const t = (i / 900) * Math.PI * 2; d += `${i ? "L" : "M"}${P(R * (0.5 * Math.cos(bb * t) + 0.44 * Math.cos(a * t + 0)), R * (0.5 * Math.sin(bb * t) - 0.44 * Math.sin(a * t)))}`; }
-    void d; whole.push({ d: hypo(n, R, turns, tw), w: 1, o: 0.7 });
+    whole.push({ d: hypo(n, R, turns, tw), w: 1, o: 0.7 });
   }
   return { fold: n, arm, whole, spin: tw * 12 };
 }

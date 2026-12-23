@@ -2,7 +2,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Bench } from "./Stage";
 /** Leaning in to look at one object. The scene carries on, dimly, behind. */
-export function CloseUp({ label, onClose, children, land, port, back = "Step back" }: { label: string; onClose(): void; children: (portrait: boolean) => ReactNode; land?: [number, number]; port?: [number, number]; back?: string }) {
+export function CloseUp({ label, onClose, children, land, port, back = "Step back", tone = "" }: { label: string; onClose(): void; children: (portrait: boolean) => ReactNode; land?: [number, number]; port?: [number, number]; back?: string; tone?: string }) {
   const ref = useRef<HTMLDivElement>(null), close = useRef(onClose);
   useEffect(() => { close.current = onClose; }, [onClose]);
   useEffect(() => {
@@ -12,7 +12,7 @@ export function CloseUp({ label, onClose, children, land, port, back = "Step bac
     return () => { window.removeEventListener("keydown", key); was?.focus?.(); };
   }, []);
   return (
-    <div ref={ref} className="closeup" role="dialog" aria-label={label} tabIndex={-1}>
+    <div ref={ref} className={`closeup ${tone}`} role="dialog" aria-label={label} tabIndex={-1}>
       <Bench land={land} port={port}>{children}</Bench>
       <button className="key homeward" onClick={onClose}>← {back}</button>
     </div>

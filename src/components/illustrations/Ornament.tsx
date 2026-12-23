@@ -1,0 +1,21 @@
+import { star4 } from "@/components/railway/Emblem";
+export const ORNAMENTS = ["A gilded bauble", "A striped bauble", "A brass bell", "A paper bird", "A tin moon", "A velvet ribbon", "A lost key", "A straw star", "A carved horse", "A tiny engine", "A glass icicle", "A lantern"];
+const G = "#ddbf82", R = "#a44843", E = "#4b6b5c", M = "#f0e4ce", K = "#4a302c", B = "#3f647b";
+const hook = <><path d="M0 0V8" stroke="#c6a36c" strokeWidth="1.600" /><path d="M-4 8h8v5h-8Z" fill="#c6a36c" /></>;
+/** Hand-cut ornaments, hanging from (0, 0), about 46 wide and 60 tall. */
+export function Ornament({ kind }: { kind: number }) {
+  switch (kind) {
+    case 0: return <g>{hook}<circle cy="31" r="19" fill={G} /><path d="M-19 31a19 19 0 0 0 38 0Q0 42 -19 31Z" fill="#b98d4a" opacity=".6" /><path d={star4(0, 30, 13)} fill={R} /><path d="M-11 21q5 -7 12 -7" stroke="#fff6dc" strokeWidth="2.500" fill="none" strokeLinecap="round" /></g>;
+    case 1: return <g>{hook}<circle cy="31" r="19" fill={R} /><path d="M-18 24Q0 32 18 24V32Q0 40 -18 32ZM-14 44Q0 50 14 44L8 48H-8Z" fill={M} /><path d="M-11 20q5 -6 12 -6" stroke="#fff6dc" strokeWidth="2.500" fill="none" strokeLinecap="round" opacity=".8" /></g>;
+    case 2: return <g><path d="M0 0V6" stroke="#c6a36c" strokeWidth="1.600" /><path d="M-20 44Q-13 38 -13 24Q-13 6 0 6Q13 6 13 24Q13 38 20 44Z" fill={G} /><path d="M4 8Q13 10 13 24Q13 38 20 44H6Q12 24 4 8Z" fill="#b98d4a" opacity=".7" /><circle cy="48" r="5" fill="#8a6a3c" /><path d="M-15 36Q0 41 15 36" stroke={R} strokeWidth="3" fill="none" /></g>;
+    case 3: return <g><path d="M0 0V16" stroke="#c6a36c" strokeWidth="1.400" /><path d="M-24 22L-2 14L10 24L24 18L14 34L-4 40L-14 32Z" fill={M} /><path d="M-2 14L10 24L-4 40Z" fill="#cbbfa6" /><path d="M-4 16L-20 4L2 24Z" fill="#fbf3e0" /><path d="M24 18l7 1l-9 4Z" fill={R} /><circle cx="17" cy="23" r="1.600" fill={K} /></g>;
+    case 4: return <g>{hook}<path d="M8 12A20 20 0 1 0 12 47A24 24 0 0 1 8 12Z" fill={G} /><path d="M-12 30q3 -3 6 0M-9 38q4 4 8 1" stroke={K} strokeWidth="1.800" fill="none" strokeLinecap="round" /><path d={star4(13, 28, 8)} fill={M} /></g>;
+    case 5: return <g><path d="M-3 12L-14 48L-6 42L0 52L2 14ZM3 12L14 48L6 42L0 50L-2 14Z" fill="#83363a" /><path d="M0 12Q-26 -6 -25 12Q-24 28 0 14Q24 28 25 12Q26 -6 0 12Z" fill={R} /><path d="M-6 11Q-18 4 -20 12M6 11Q18 4 20 12" stroke="#d48a7a" strokeWidth="2" fill="none" /><rect x="-5" y="7" width="10" height="11" rx="3" fill="#c25f55" /></g>;
+    case 6: return <g><path d="M0 0V6" stroke="#c6a36c" strokeWidth="1.400" /><circle cy="15" r="9" fill="none" stroke="#b08d56" strokeWidth="5" /><path d="M0 24V52M0 40h9M0 50h11" stroke="#b08d56" strokeWidth="5" strokeLinecap="round" /></g>;
+    case 7: return <g transform="translate(0 28)"><path d="M0 -28V-20" stroke="#c6a36c" strokeWidth="1.400" />{[0, 45, 90, 135].map((a) => <path key={a} d="M0 -22L3 0L0 22L-3 0Z" fill={a % 90 ? "#c9a25e" : "#ecd49c"} transform={`rotate(${a})`} />)}<circle r="4.500" fill={R} /></g>;
+    case 8: return <g><path d="M0 0V10" stroke="#c6a36c" strokeWidth="1.400" /><path d="M-20 26Q-14 18 -2 20L6 8L14 8L22 16L18 20L12 18Q12 30 8 32L10 48H5L2 35H-10L-12 48H-17L-16 32Q-22 34 -23 42Q-27 32 -20 26Z" fill={R} /><path d="M-12 21L0 21L1 30H-12Z" fill={G} /><circle cx="13" cy="13" r="1.500" fill={M} /></g>;
+    case 9: return <g><path d="M0 0V12" stroke="#c6a36c" strokeWidth="1.400" /><path d="M-22 40V16H-8V26H14V18H18V26H22V40Z" fill={E} /><path d="M-19 19h8v7h-8Z" fill={G} /><path d="M-24 14H-6V18H-24Z" fill={K} />{[-14, 2, 16].map((x) => <g key={x}><circle cx={x} cy="43" r="6.500" fill={R} /><circle cx={x} cy="43" r="2" fill={G} /></g>)}</g>;
+    case 10: return <g><path d="M0 0V6" stroke="#c6a36c" strokeWidth="1.400" /><path d="M-9 8Q0 3 9 8L4 34L0 58L-4 34Z" fill="#a9c6cc" /><path d="M0 6L9 8L4 34L0 58Z" fill="#dfebe8" opacity=".75" /><path d="M-9 8Q0 14 9 8" stroke="#c6a36c" strokeWidth="3" fill="none" /></g>;
+    default: return <g><path d="M0 0V6" stroke="#c6a36c" strokeWidth="1.400" /><path d="M-10 14L0 5L10 14Z" fill={B} /><rect x="-11" y="14" width="22" height="30" fill="#f6d489" /><path d="M-11 14H11V44H-11ZM0 14V44" fill="none" stroke={B} strokeWidth="3.500" /><path d="M0 24q5 6 0 12q-5 -6 0 -12Z" fill="#fff6dc" /><path d="M-13 44H13V49H-13Z" fill={B} /></g>;
+  }
+}

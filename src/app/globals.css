@@ -89,8 +89,8 @@ canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-ev
 .plate { padding: 2.4rem 3rem; border: 3px double #a44843; outline: 1px solid rgba(164, 72, 67, 0.4); outline-offset: 9px; max-width: 86vw; }
 .plate .signage { color: #3b5149; font-size: 0.95rem; } .plate .display { font-size: clamp(1.9rem, 5vw, 3.3rem); line-height: 1.1; margin: 0.4rem 0; color: #8d3a36; } .plate .note { font-style: italic; font-size: 1.25rem; }
 
-.ticker { position: fixed; z-index: 58; left: 0; right: 0; bottom: max(1.1rem, env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; }
-.ticker p { max-width: min(46rem, 90vw); padding: 0.5rem 1.5rem 0.62rem; font-size: clamp(1.1rem, 1.9vw, 1.42rem); line-height: 1.3; font-style: italic; text-align: center; border-left: 7px dotted #cbb183; border-right: 7px dotted #cbb183; text-wrap: balance; }
+.ticker { position: fixed; z-index: 58; left: 0; right: 0; top: max(1rem, env(safe-area-inset-top)); display: flex; justify-content: center; pointer-events: none; }
+.ticker p { max-width: min(40rem, 46vw); padding: 0.5rem 1.5rem 0.62rem; font-size: clamp(1.1rem, 1.9vw, 1.42rem); line-height: 1.3; font-style: italic; text-align: center; border-left: 7px dotted #cbb183; border-right: 7px dotted #cbb183; text-wrap: balance; }
 .thump { position: fixed; z-index: 58; left: max(1rem, 2.5vw); bottom: max(5rem, 12vh); pointer-events: none; animation: slip 3s both; }
 .thump > div { padding: 0.8rem; rotate: 4deg; } .thump svg { animation: thud 0.4s 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 @keyframes slip { 0% { translate: -130% 0; } 10%, 86% { translate: 0 0; } 100% { translate: -130% 0; } }
@@ -145,8 +145,9 @@ canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-ev
 /* ---- leaning in ---- */
 .closeup { position: fixed; inset: 0; z-index: 40; background: radial-gradient(ellipse at 50% 42%, rgba(46, 26, 32, 0.8), rgba(14, 12, 22, 0.95)); animation: rise 0.3s both; outline: none; }
 .closeup > .bench { z-index: 1; }
+.closeup.frost { background: radial-gradient(ellipse at 50% 42%, rgba(28, 52, 76, 0.8), rgba(12, 22, 38, 0.95)); }
 .onward { position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); font-size: clamp(0.9rem, 1.3vw, 1.1rem); }
-@media (max-width: 760px) { .ticker { bottom: 4.6rem; } }
+@media (max-width: 900px) { .ticker { top: 4.9rem; } .ticker p { max-width: 92vw; } .thump > div { transform: scale(0.62); transform-origin: 0 100%; } }
 .strip { position: absolute; left: 0; top: 0; animation: slide var(--t) linear infinite; --to: -1800px; will-change: transform; }
 .pass { position: absolute; left: 0; top: 0; --to: -2600px; animation: pass var(--t) linear both; will-change: transform; }
 @keyframes pass { from { transform: translate3d(1700px, 0, 0); } to { transform: translate3d(-1500px, 0, 0); } }
@@ -174,3 +175,36 @@ canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-ev
 @keyframes falling { 0% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(var(--fall)); opacity: 0; } }
 .swirl { animation: swirl 0.9s 0.6s 2 ease-in-out; }
 @keyframes swirl { 50% { transform: rotate(3deg) scale(0.97, 1.1); } }
+
+/* ---- act III ---- */
+.aurora { position: absolute; animation: aurora var(--t) ease-in-out infinite; }
+@keyframes aurora { 0%, 100% { transform: translate(0, 0) skewX(0); opacity: 0.72; } 30% { transform: translate(26px, -8px) skewX(-5deg); opacity: 1; } 65% { transform: translate(-22px, 7px) skewX(4deg); opacity: 0.55; } }
+@keyframes flare { 0%, 100% { filter: brightness(1); } 20% { filter: brightness(1.7) saturate(1.2); } }
+@keyframes crossing { from { transform: translateX(-330px); } to { transform: translateX(1700px); } }
+.herd { position: absolute; animation: herd 120s linear infinite; }
+@keyframes herd { from { transform: translateX(-60px); } to { transform: translateX(1640px); } }
+.calm .herd { transform: translateX(300px); }
+.ring { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; margin: -50% 0 0 -50%; border-radius: 50%; border: 3px solid rgba(243, 223, 182, 0.75); opacity: 0; animation: ring-out 1.1s ease-out both; }
+@keyframes ring-out { 0% { opacity: 0; transform: scale(0.1); } 12% { opacity: 0.85; } 100% { opacity: 0; transform: scale(var(--q, 1)); } }
+.freeze { animation: freeze 1.1s both; }
+@keyframes freeze { 0% { filter: none; transform: scale(1); } 30% { filter: brightness(1.7) drop-shadow(0 0 18px #dfeef0); transform: scale(1.07); } 100% { filter: drop-shadow(0 0 5px #dfeef0); transform: scale(1); } }
+
+/* ---- act IV ---- */
+.building > .hot-tag { font-size: 23px; bottom: calc(100% - 6px); }
+.walker { animation: walk var(--t) linear infinite; }
+@keyframes walk { 0%, 3% { transform: translateX(var(--from)); } 47%, 53% { transform: translateX(var(--to)); } 97%, 100% { transform: translateX(var(--from)); } }
+.turner { position: absolute; width: 100%; height: 100%; animation: turn var(--t) step-end infinite; }
+@keyframes turn { 0% { transform: scaleX(var(--turn)); } 50% { transform: scaleX(calc(var(--turn) * -1)); } }
+.waddle { position: absolute; transform-origin: 26px 70px; animation: waddle 0.7s ease-in-out infinite; }
+@keyframes waddle { 0%, 100% { transform: rotate(-3.5deg); } 25%, 75% { transform: translateY(-2px); } 50% { transform: rotate(3.5deg); } }
+.calm .walker { transform: translateX(var(--from)); }
+.orbit { animation: orbit 15s linear infinite; }
+@keyframes orbit { 0% { transform: translateX(-104px) scale(0.86); z-index: 0; } 25% { transform: translateX(-20px) translateY(14px) scale(1); z-index: 3; } 50% { transform: translateX(66px) scale(0.86); z-index: 3; } 50.01% { transform: translateX(66px) scale(0.86); z-index: 0; } 75% { transform: translateX(-20px) translateY(-10px) scale(0.72); z-index: 0; } 100% { transform: translateX(-104px) scale(0.86); z-index: 0; } }
+@keyframes toy { from { transform: translateX(-120px); } to { transform: translateX(1780px); } }
+@keyframes huff { 30% { transform: scale(1.06, 0.93); } 60% { transform: rotate(-4deg) scale(0.97, 1.04); } 100% { transform: none; } }
+.cuckoo { position: absolute; left: -29px; top: -246px; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; }
+.cuckoo > div { position: absolute; left: 29px; top: 34px; animation: cuckoo 13s infinite; }
+@keyframes cuckoo { 0%, 58%, 100% { transform: translateY(64px); } 64%, 90% { transform: translateY(0); } 74% { transform: translateY(0) rotate(8deg); } 82% { transform: translateY(0) rotate(-8deg); } }
+.upward { transform: scaleY(-1); }
+.rewind .walker, .rewind .turner { animation-direction: reverse; }
+.bulb { animation: bulb 2s ease-in-out infinite; } @keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
