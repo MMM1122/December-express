@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { engine } from "@/audio/engine";
 import { TREE_MODES, treeSong } from "@/audio/treeSong";
+import { Board } from "@/components/controls/Board";
 import { Dial } from "@/components/controls/Dial";
 import { Ornament, ORNAMENTS } from "@/components/illustrations/Ornament";
 import { LIGHTS, reach, TreeDressing } from "@/components/illustrations/TreeDressing";
@@ -12,7 +13,7 @@ import { award } from "@/lib/award";
 import { say } from "@/lib/say";
 import { type Ornament as Hung, useJourney } from "@/store/journey";
 
-const PERCH: [number, number][] = [[-20, -520], [34, -470], [-50, -420], [58, -390], [4, -370], [-78, -320], [84, -300], [-24, -270], [40, -230], [-112, -220], [120, -196], [-60, -170], [8, -160], [84, -130], [-140, -120], [150, -96], [-90, -80], [-20, -76], [56, -66]];
+const PERCH: [number, number][] = [[-70, -372], [92, -300], [-24, -262], [22, -462], [-118, -214], [132, -186], [48, -214], [-60, -140], [30, -372], [-160, -96], [96, -110], [170, -70], [14, -120], [-26, -520], [-96, -300], [-90, -62], [60, -58], [-20, -190], [0, -570]];
 const inside = (x: number, y: number) => y > -640 && y < -14 && Math.abs(x) < reach(y) + 26;
 interface Drag { kind: number; id: number | null; x: number; y: number; r: number; moved: boolean; sx: number; sy: number }
 
@@ -116,7 +117,4 @@ const Elf = ({ n, x, y, party, flip }: { n: number; x: number; y: number; party:
 function Rack({ p }: { p: boolean }) {
   return p ? <svg viewBox="0 0 760 250" style={{ position: "absolute", left: 0, top: 846, width: 760, height: 250 }} aria-hidden><rect x="6" y="2" width="748" height="246" rx="6" fill="#4a302c" opacity=".86" />{[8, 126].map((y) => <g key={y}><rect x="10" y={y} width="740" height="11" rx="4" fill="#8a5a43" /><rect x="10" y={y} width="740" height="4" rx="2" fill="#b98062" /></g>)}</svg>
     : <svg viewBox="0 0 400 640" style={{ position: "absolute", left: 0, top: 196, width: 400, height: 640 }} aria-hidden><path d="M22 20V630M378 20V630" stroke="#5a3226" strokeWidth="17" strokeLinecap="round" /><path d="M20 20V630M376 20V630" stroke="#8a5a43" strokeWidth="8" strokeLinecap="round" /><path d="M6 630H42M358 630H396" stroke="#5a3226" strokeWidth="14" strokeLinecap="round" /><rect x="30" y="50" width="342" height="500" fill="#33211f" opacity=".5" />{[54, 172, 290, 408].map((y) => <g key={y}><rect x="14" y={y} width="374" height="13" rx="5" fill="#8a5a43" /><rect x="14" y={y} width="374" height="4" rx="2" fill="#b98062" /></g>)}<path d="M8 16Q200 -14 392 16L386 34Q200 6 14 34Z" fill="#a44843" /><path d="M8 16Q200 -14 392 16" stroke="#ddbf82" strokeWidth="3" fill="none" /></svg>;
-}
-function Board({ w, h }: { w: number; h: number }) {
-  return <svg viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", inset: 0, overflow: "visible" }} aria-hidden>{w < 500 && <path d={`M50 ${h - 10}V${h + 50}M${w - 50} ${h - 10}V${h + 50}`} stroke="#4a302c" strokeWidth="20" />}<rect width={w} height={h} rx="8" fill="#4a302c" /><rect x="4" y="3" width={w - 8} height={h - 10} rx="7" fill="#6a4236" />{Array.from({ length: Math.floor(h / 74) }, (_, i) => <path key={i} d={`M4 ${(i + 1) * 74}H${w - 4}`} stroke="#4a302c" strokeWidth="3" />)}<rect x="13" y="12" width={w - 26} height={h - 28} rx="4" fill="none" stroke="#c6a36c" strokeWidth="2.500" />{[[24, 24], [w - 24, 24], [24, h - 28], [w - 24, h - 28]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="4" fill="#ddbf82" />)}</svg>;
 }

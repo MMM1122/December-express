@@ -2,6 +2,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { engine } from "@/audio/engine";
+import { Tri } from "@/components/controls/Board";
 import { GiftArt } from "@/components/illustrations/GiftArt";
 import { Parcel } from "@/components/illustrations/Parcel";
 import { CloseUp } from "@/components/theatre/CloseUp";
@@ -80,7 +81,6 @@ export function Gifts() {
     </>
   );
 }
-const Tri = ({ left }: { left?: boolean }) => <svg viewBox="0 0 66 50" style={{ position: "absolute", inset: 0 }} aria-hidden><path d={left ? "M46 8L16 25L46 42Z" : "M20 8L50 25L20 42Z"} fill="#ddbf82" stroke="#5a3226" strokeWidth="3" strokeLinejoin="round" /></svg>;
 function Lever({ x, y, on, onClick }: { x: number; y: number; on: boolean; onClick(): void }) {
   return (
     <Hot x={x} y={y - 170} w={110} h={260} label="Pull the lever" onClick={onClick} style={{ zIndex: 3 }}>

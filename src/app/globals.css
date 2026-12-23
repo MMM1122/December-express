@@ -225,3 +225,13 @@ main:has(.closeup) > .homeward, main:has(.closeup) > .onward { display: none; }
 @media (hover: hover) { .bauble:hover { filter: brightness(1.15) drop-shadow(0 0 8px rgba(243, 223, 182, 0.7)); } }
 .rung { transform-origin: 0 0; animation: rung 0.8s both; } @keyframes rung { 0% { filter: brightness(1.9) drop-shadow(0 0 10px #ffe6a8); transform: rotate(0) scale(1.25); } 30% { transform: rotate(14deg) scale(1.1); } 60% { transform: rotate(-9deg); } 100% { filter: none; transform: none; } }
 .confetti { position: absolute; width: 24px; height: 24px; opacity: 0; animation: confetti 3.4s ease-in both; } @keyframes confetti { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), 640px) rotate(300deg); } }
+@keyframes jolt { 0%, 100% { transform: none; } 20% { transform: translate(-26px, -12px) rotate(-6deg); } 45% { transform: translate(24px, 4px) rotate(5deg); } 70% { transform: translate(-12px, -4px) rotate(-3deg); } }
+.room-note { position: fixed; left: 0; right: 0; bottom: 1.6rem; font-size: 1.35rem; text-shadow: 0 2px 8px #1a1018; pointer-events: none; }
+.tray { position: absolute; padding: 20px 14px; background: linear-gradient(#6a4236, #4a302c); border: 3px solid #c6a36c; border-radius: 6px; box-shadow: 0 8px 14px rgba(20, 12, 16, 0.5); }
+.swatch { position: relative; border: 4px solid transparent; box-shadow: 0 6px 10px rgba(20, 12, 16, 0.45); transition: transform 0.2s; outline: none; } .swatch i { position: absolute; inset: 14px 10px 10px; }
+.swatch[aria-checked="true"] { transform: translateY(-8px); } .swatch:focus-visible { outline: 3px solid var(--honey); outline-offset: 4px; }
+.stamped { transform-origin: 165px 122px; animation: thud 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.running .leg-l { animation: scamper 0.24s linear infinite; } .running .leg-r { animation: scamper 0.24s linear -0.12s infinite; } .running .arm-l { animation: scamper 0.24s linear -0.12s infinite; } .running .arm-r { animation: scamper 0.24s linear infinite; }
+@keyframes scamper { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(26deg); } }
+.flap { animation: flap 1.4s ease-in-out infinite; } @keyframes flap { 50% { transform: scale(0.86, 1.05); } }
+.bauble .blink { animation: blink 5.3s infinite; }
