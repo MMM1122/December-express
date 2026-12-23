@@ -6,7 +6,9 @@ export const PURPOSES = [["Awkward silences", "for turning awkward silence into 
 const CURATED: Record<string, string> = { "0,0": "A Bottle Containing an Entire Sunday", "1,1": "A Compass That Points Toward Curiosity", "3,3": "A Moon That Can Be Folded", "5,4": "A Clock That Measures Laughter", "2,1": "An Umbrella for Falling Upwards", "4,3": "A Box Containing a Smaller Tomorrow", "7,2": "A Pocket-Sized Thunderstorm", "6,7": "A Hat That Knows Your Best Song", "0,5": "One Litre of July", "5,6": "A Clock That Arrived Yesterday", "3,7": "A Moon That Whistles While It Works", "6,4": "A Hat That Laughs at the Right Moment", "2,2": "An Umbrella That Prefers the Rain", "1,6": "A Compass Pointing at Next Week", "4,5": "A Box That Smells of August", "7,7": "A Music Box With Stage Fright" };
 export function giftTitle(g: Pick<Gift, "material" | "property">) {
   const c = CURATED[`${g.material},${g.property}`]; if (c) return c;
-  const o = MATERIALS[g.material][1]; return `${/^[aeiou]/.test(o) ? "An" : "A"} ${o[0].toUpperCase()}${o.slice(1)} ${PROPERTIES[g.property][1].replace(/^that /, "That ").replace(/^with /, "With ")}`;
+  const o = MATERIALS[g.material][1], small = ["an", "a", "in", "for", "of", "at", "the", "to", "with"];
+  const line = `${o} ${PROPERTIES[g.property][1]}`.split(" ").map((w, i) => (i && small.includes(w) ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
+  return `${/^[aeiou]/.test(o) ? "An" : "A"} ${line}`;
 }
 export const giftLine = (g: Gift) => `Made of ${MATERIALS[g.material][0].toLowerCase()}, ${PURPOSES[g.purpose][1]}.`;
 export const SMALL_PRINT = ["Batteries not included, understood, or necessary.", "Do not expose to Mondays.", "May contain traces of 1911.", "Tested on penguins, who declined to comment.", "Keep upright, or don't. It has opinions either way.", "Return within one hundred years if unsatisfied.", "Not suitable for people in a hurry.", "Contents may have settled during the journey."];
