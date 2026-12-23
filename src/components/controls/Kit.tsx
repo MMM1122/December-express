@@ -39,7 +39,7 @@ export function Kit() {
   );
 }
 
-const SPOTS: Record<string, [number, number]> = { station: [90, 400], carriage: [250, 330], wonderland: [410, 190], village: [620, 250], clock: [800, 130], gift: [910, 330] };
+const SPOTS: Record<string, [number, number]> = { station: [138, 400], carriage: [250, 330], wonderland: [410, 190], village: [620, 250], clock: [800, 130], gift: [892, 330] };
 const BRANCH: SceneId[] = ["gifts", "orchestra", "tree", "globes", "post", "lost", "bakery"];
 function RailwayMap({ onClose, go }: { onClose(): void; go(s: SceneId): void }) {
   const { scene, visited, punched, midnight } = useJourney();
@@ -48,8 +48,8 @@ function RailwayMap({ onClose, go }: { onClose(): void; go(s: SceneId): void }) 
   const line = MAIN.map((s) => SPOTS[s]), curve = (pts: [number, number][]) => pts.reduce((d, [x, y], i) => i ? `${d}C${pts[i - 1][0] + 80} ${pts[i - 1][1]} ${x - 80} ${y} ${x} ${y}` : `M${x} ${y}`, "");
   return (
     <Folio title="The Line, as Presently Understood" onClose={onClose} wide>
-      <div style={{ overflowX: "auto", margin: "0 -0.4rem" }}>
-        <div style={{ position: "relative", minWidth: 620, aspectRatio: "1000/520" }}>
+      <div ref={(el) => { if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = (SPOTS[MAIN[at]][0] / 1000) * el.scrollWidth - el.clientWidth / 2; }} style={{ overflowX: "auto", margin: "0 -0.4rem" }}>
+        <div style={{ position: "relative", minWidth: 640, aspectRatio: "1000/520" }}>
           <svg viewBox="0 0 1000 520" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} aria-hidden>
             {[250, 500, 750].map((x) => <path key={x} d={`M${x} 0V520`} stroke="#8a6a4c" strokeWidth="1.5" opacity=".28" />)}<path d="M0 260H1000" stroke="#8a6a4c" strokeWidth="1.5" opacity=".28" />
             <g fill="none" stroke="#3f647b" strokeWidth="2.500" opacity=".55" strokeLinejoin="round">{[[330, 120, 44], [390, 96, 60], [470, 116, 46], [150, 250, 30], [198, 236, 36], [730, 78, 34]].map(([x, y, s], i) => <path key={i} d={`M${x - s} ${y + s * 0.8}L${x} ${y}L${x + s} ${y + s * 0.8}M${x - s * 0.24} ${y + s * 0.2}l${s * 0.14} ${s * 0.12}l${s * 0.1} ${-s * 0.1}l${s * 0.14} ${s * 0.12}`} />)}</g>
@@ -61,7 +61,7 @@ function RailwayMap({ onClose, go }: { onClose(): void; go(s: SceneId): void }) 
             <text x="170" y="486" textAnchor="middle" fontFamily="EB Garamond" fontStyle="italic" fontSize="17" fill="#8a6a4c">Monday (line closed)</text>
           </svg>
           {MAIN.map((s) => { const [x, y] = SPOTS[s], ok = open(s), here = at === MAIN.indexOf(s); return (
-            <button key={s} disabled={!ok || scene === s} onClick={() => go(s)} aria-current={here ? "location" : undefined} style={{ position: "absolute", left: `${x / 10}%`, top: `${y / 5.2}%`, translate: "-50% -13px", width: "10.5rem", textAlign: "center", color: ok ? "#4a302c" : "#a48a68" }}>
+            <button key={s} disabled={!ok || scene === s} onClick={() => go(s)} aria-current={here ? "location" : undefined} style={{ position: "absolute", left: `${x / 10}%`, top: `${y / 5.2}%`, translate: "-50% -13px", width: "10.5rem", textAlign: "center", textShadow: "0 0 5px #efdfbd, 0 0 5px #efdfbd, 0 0 9px #efdfbd, 0 0 9px #efdfbd", color: ok ? "#4a302c" : "#a48a68" }}>
               <svg viewBox="-20 -20 40 40" width="26" height="26" style={{ display: "block", margin: "0 auto" }} aria-hidden><circle r="13" fill={here ? "#a44843" : ok ? "#f6ead0" : "#dcc79c"} stroke={ok ? "#a44843" : "#a48a68"} strokeWidth="4" />{here && <path d={star4(0, 0, 11)} fill="#f3dfb6" />}</svg>
               <span className="display" style={{ display: "block", fontWeight: 700, fontSize: "1.12rem", lineHeight: 1.05, textDecoration: ok && scene !== s ? "underline" : "none", textDecorationThickness: 1, textUnderlineOffset: 3 }}>{ok ? STOPS[s].name : "Not yet"}</span>
               <span style={{ fontStyle: "italic", fontSize: "0.92rem" }}>{here ? "you are here" : ok ? STOPS[s].note : ""}</span>

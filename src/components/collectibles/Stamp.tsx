@@ -16,7 +16,7 @@ export function Stamp({ id, size = 130, blank }: { id: StampId; size?: number; b
         {shape === 0 && <><circle r="64" /><circle r="58" strokeWidth="1.4" /></>}{shape === 1 && <><rect x="-62" y="-62" width="124" height="124" rx="10" /><rect x="-56" y="-56" width="112" height="112" rx="6" strokeWidth="1.4" /></>}{shape === 2 && <><path d="M0 -66L62 -30V32L0 66L-62 32V-30Z" /><path d="M0 -58L55 -26V28L0 58L-55 28V-26Z" strokeWidth="1.4" /></>}
         {!blank && <path d={ICON[s.icon]} strokeWidth="3.2" transform="translate(0 2) scale(.92)" />}
       </g>
-      {!blank && <g fill={c} opacity=".92" fontFamily="Barlow Condensed" fontWeight="600" textAnchor="middle"><text fontSize="13" letterSpacing="2.6"><textPath href={`#arc-${id}`} startOffset="50%">{s.title.toUpperCase()}</textPath></text><text fontSize="9.500" letterSpacing="1"><textPath href={`#arb-${id}`} startOffset="50%">{s.place.toUpperCase()}</textPath></text><path d={star4(-40, 10, 5)} /><path d={star4(40, 10, 5)} /></g>}
+      {!blank && <g transform={shape === 2 ? "scale(.86)" : undefined} fill={c} opacity=".92" fontFamily="Barlow Condensed" fontWeight="600" textAnchor="middle"><text fontSize="13" letterSpacing="2.6"><textPath href={`#arc-${id}`} startOffset="50%">{s.title.toUpperCase()}</textPath></text><text fontSize="9.500" letterSpacing="1"><textPath href={`#arb-${id}`} startOffset="50%">{s.place.toUpperCase()}</textPath></text><path d={star4(-40, 10, 5)} /><path d={star4(40, 10, 5)} /></g>}
     </svg>
   );
 }

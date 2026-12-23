@@ -21,9 +21,9 @@ export const Ticket = forwardRef<SVGSVGElement, { name: string; number: number; 
         <Corner t="translate(42 38)" /><Corner t="translate(918 38) scale(-1 1)" /><Corner t="translate(42 402) scale(1 -1)" /><Corner t="translate(918 402) scale(-1 -1)" />
         <path d="M196 52V388M772 52V388" stroke={red} strokeWidth="1.6" strokeDasharray="1.5 7" strokeLinecap="round" />
         <g transform="translate(58 96) scale(.62)"><Emblem c={green} /></g>
-        <text x="120" y="262" textAnchor="middle" fontFamily={S} fontWeight="600" fontSize="17" letterSpacing="3" fill={green}>ADMIT ONE</text>
-        <text x="120" y="288" textAnchor="middle" fontFamily={D} fontStyle="italic" fontWeight="500" fontSize="23" fill={ink}>of any age</text>
-        <text x="120" y="322" textAnchor="middle" fontFamily={S} fontWeight="600" fontSize="13" letterSpacing="2.4" fill={red}>ESTABLISHED</text><text x="120" y="343" textAnchor="middle" fontFamily={D} fontWeight="600" fontSize="20" fill={ink}>Christmas 2026</text>
+        <text x="120" y="250" textAnchor="middle" fontFamily={S} fontWeight="600" fontSize="17" letterSpacing="3" fill={green}>ADMIT ONE</text>
+        <text x="120" y="274" textAnchor="middle" fontFamily={D} fontStyle="italic" fontWeight="500" fontSize="23" fill={ink}>of any age</text>
+        <text x="120" y="302" textAnchor="middle" fontFamily={S} fontWeight="600" fontSize="13" letterSpacing="2.4" fill={red}>ESTABLISHED</text><text x="120" y="323" textAnchor="middle" fontFamily={D} fontWeight="600" fontSize="20" fill={ink}>Christmas 2026</text>
         <text x="484" y="92" textAnchor="middle" fontFamily={D} fontWeight="700" fontSize="44" letterSpacing="2" fill={red}>THE DECEMBER EXPRESS</text>
         <path d="M250 112H440M528 112H718" stroke={red} strokeWidth="1.6" /><path d={star4(484, 112, 13)} fill={red} /><path d={star4(458, 112, 6)} fill={red} /><path d={star4(510, 112, 6)} fill={red} />
         <text x="484" y="146" textAnchor="middle" fontFamily={S} fontWeight="600" fontSize="15" letterSpacing="5" fill={green}>PASSENGER</text>

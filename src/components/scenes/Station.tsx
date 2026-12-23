@@ -36,13 +36,14 @@ export function Station({ idle }: { idle?: boolean }) {
   };
   const moon = () => { taps.current++; void engine.wake(); engine.pluck("celesta", 72 + [0, 2, 4, 6, 7][taps.current % 5], 0.4); if (taps.current >= 5) { taps.current = 0; engine.fx("sneeze", { v: 0.8 }); setSneeze((s) => s + 1); discover("moon", "Bless you, moon."); } };
 
-  const titleUp = step === "title";
+  // on a phone the title needs the top of the sky, so the moon waits beside the clock tower
+  const titleUp = step === "title", moonAt = portrait ? [838, 248] : [1085, 95];
   return (
     <>
       <Stage focus={portrait ? 1060 : 800}>
         <Layer depth={6}><Art name="station-sky" eager /></Layer>
-        <Layer depth={9}><Hot x={1085} y={95} w={190} h={190} label="The moon" hint={false} onClick={moon} style={{ borderRadius: "50%" }}><div key={sneeze} className="moon" style={sneeze ? { animation: "achoo 1.3s both" } : undefined}><Art name="station-moon" x={-15} y={-15} eager /></div></Hot>
-          {sneeze > 0 && <div key={`s${sneeze}`}>{Array.from({ length: 14 }, (_, i) => <i key={i} className="shard" style={{ left: 1160, top: 220, "--sx": `${-60 - i * 22}px`, "--sy": `${60 + ((i * 47) % 160)}px`, animationDelay: `${0.5 + (i % 4) * 0.03}s` } as React.CSSProperties} />)}</div>}</Layer>
+        <Layer depth={9}>{portrait && <i style={{ position: "absolute", left: moonAt[0] - 60, top: moonAt[1] - 60, width: 310, height: 310, borderRadius: "50%", background: "radial-gradient(circle,rgba(217,217,203,.34),transparent 66%)" }} />}<Hot x={moonAt[0]} y={moonAt[1]} w={190} h={190} label="The moon" hint={false} onClick={moon} style={{ borderRadius: "50%" }}><div key={sneeze} className="moon" style={sneeze ? { animation: "achoo 1.3s both" } : undefined}><Art name="station-moon" x={-15} y={-15} eager /></div></Hot>
+          {sneeze > 0 && <div key={`s${sneeze}`}>{Array.from({ length: 14 }, (_, i) => <i key={i} className="shard" style={{ left: moonAt[0] + 75, top: moonAt[1] + 125, "--sx": `${-60 - i * 22}px`, "--sy": `${60 + ((i * 47) % 160)}px`, animationDelay: `${0.5 + (i % 4) * 0.03}s` } as React.CSSProperties} />)}</div>}</Layer>
         <Layer depth={14}><Art name="station-far" eager /></Layer>
         <Layer depth={24}><Art name="station-near" eager /></Layer>
         <Layer depth={36}><Art name="station-halt" eager /><StationClock /><Steam2 /></Layer>

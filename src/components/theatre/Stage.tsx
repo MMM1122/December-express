@@ -7,6 +7,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { art } from "@/lib/art";
+import { say } from "@/lib/say";
 import { useJourney } from "@/store/journey";
 
 export const W = 1600, H = 900;
@@ -53,12 +54,19 @@ export function Stage({ children, focus = 800, className = "", pan = true, backd
     return () => cancelAnimationFrame(raf);
   }, [maxPan]);
 
+  // narrow windows only see part of the set; mention it once, and never again after the first push
+  useEffect(() => {
+    if (!pan || maxPan < 90 || localStorage.getItem("de-slid") || useJourney.getState().scene === "station") return;
+    const t = setTimeout(() => { if (!document.querySelector(".closeup,.folio")) { localStorage.setItem("de-slid", "1"); say("There is more of this to either side. Push the scenery along with a finger."); } }, 7500);
+    return () => clearTimeout(t);
+  }, [pan, maxPan]);
+
   const move = (e: React.PointerEvent) => {
     const s = st.current;
     if (e.pointerType === "mouse" && !calm) { s.tx = 1 - (2 * e.clientX) / v.w; s.ty = 1 - (2 * e.clientY) / v.h; }
     if (s.drag && s.drag.id === e.pointerId) {
       const dx = e.clientX - s.drag.x;
-      if (Math.abs(dx) > 7 && !s.drag.moved) { s.drag.moved = true; }
+      if (Math.abs(dx) > 7 && !s.drag.moved) { s.drag.moved = true; localStorage.setItem("de-slid", "1"); }
       if (s.drag.moved) s.want = lim(s.drag.pan + dx * 1.15);
     }
   };
