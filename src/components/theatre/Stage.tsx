@@ -93,7 +93,7 @@ export function Hot({ x, y, w, h, label, onClick, children, className = "", hint
   return (
     <button type="button" aria-label={label} aria-pressed={pressed} title={undefined} disabled={disabled} data-x={x + w / 2} data-hold={hold || undefined} className={`hot ${hint === false ? "" : "hot-hint"} ${className}`} style={{ left: x, top: y, width: w, height: h, ...style }} onClick={onClick}>
       {children}
-      <span className="hot-tag" aria-hidden>{label}</span>
+      <span className={`hot-tag ${x + w / 2 < 150 ? "edge-l" : x + w / 2 > 1430 ? "edge-r" : ""}`} aria-hidden>{label}</span>
     </button>
   );
 }

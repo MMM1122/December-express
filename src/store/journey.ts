@@ -7,7 +7,7 @@ import { hash } from "@/lib/random";
 export type SceneId = "station" | "carriage" | "chocolate" | "wonderland" | "village" | "gifts" | "orchestra" | "tree" | "globes" | "post" | "lost" | "bakery" | "clock" | "finale" | "gift";
 export type StampId = "boarded" | "chocolate" | "gramophone" | "radio" | "snowflake" | "village" | "gifts" | "orchestra" | "tree" | "globes" | "post" | "lost" | "bakery" | "midnight";
 export interface Gift { material: number; property: number; purpose: number; seed: number; name: string }
-export interface Ornament { id: number; kind: number; x: number; y: number }
+export interface Ornament { id: number; kind: number; x: number; y: number; r?: number }
 export interface TreeState { ornaments: Ornament[]; garlands: number; star: boolean; lights: number; lit: boolean; mode: number }
 export interface Globe { land: number; building: number; snow: number; time: number; base: number }
 export interface Letter { to: number; text: string; paper: number; stamp: number; at: number }
